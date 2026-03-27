@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dewaswagen — Exclusieve Autoverzorging & Detailing op Locatie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0a0a0a;
+  --bg-elevated: #111111;
+  --bg-card: #161616;
+  --bg-card-hover: #1c1c1c;
+  --bg-input: #1a1a1a;
+  --text: #f5f5f5;
+  --text-muted: #a0a0a0;
+  --text-dim: #6a6a6a;
+  --accent: #c9a84c;
+  --accent-glow: rgba(201, 168, 76, 0.15);
+  --accent-dark: #a8893e;
+  --accent-light: #dbb85a;
+  --gold-gradient: linear-gradient(135deg, #c9a84c 0%, #e8d48b 50%, #c9a84c 100%);
+  --border: rgba(201, 168, 76, 0.12);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --green: #25D366;
+  --radius: 2px;
+  --font-heading: 'DM Serif Display', Georgia, serif;
+  --font-body: 'Outfit', sans-serif;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* Noise */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection { background: var(--accent); color: var(--bg); }
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--accent-dark); border-radius: 3px; }
+
+h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 400; line-height: 1.15; }
+
+.section-label {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.section-label::before {
+  content: '';
+  width: 2rem;
+  height: 1px;
+  background: var(--accent);
+}
+.section-label-center { justify-content: center; }
+.section-label-center::after {
+  content: '';
+  width: 2rem;
+  height: 1px;
+  background: var(--accent);
+}
+
+/* ===================== REVEAL ===================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* ===================== NAV ===================== */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.4s var(--ease);
+}
+.nav.scrolled {
+  background: rgba(10, 10, 10, 0.9);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 0.6rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo img {
+  height: 50px;
+  width: auto;
+  filter: brightness(1.1);
+  transition: height 0.4s var(--ease);
+}
+.nav.scrolled .nav-logo img { height: 36px; }
+.nav-links {
+  display: none;
+  list-style: none;
+  gap: 2rem;
+  align-items: center;
+}
+.nav-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 0.3s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  transition: width 0.3s var(--ease);
+}
+.nav-links a:hover { color: var(--text); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+  display: none;
+  padding: 0.6rem 1.5rem;
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.3s var(--ease);
+}
+.nav-cta:hover { background: var(--accent); color: var(--bg); }
+
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  z-index: 1001;
+  padding: 8px;
+}
+.hamburger span {
+  width: 24px;
+  height: 1.5px;
+  background: var(--text);
+  transition: all 0.3s var(--ease);
+  transform-origin: center;
+}
+.hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(4.5px, 4.5px); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(4.5px, -4.5px); }
+
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(10, 10, 10, 0.97);
+  backdrop-filter: blur(30px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s var(--ease);
+}
+.mobile-menu.open { opacity: 1; pointer-events: all; }
+.mobile-menu a {
+  color: var(--text);
+  text-decoration: none;
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  transition: color 0.3s;
+}
+.mobile-menu a:hover { color: var(--accent); }
+
+@media (min-width: 768px) {
+  .nav { padding: 1.25rem 3rem; }
+  .nav.scrolled { padding: 0.6rem 3rem; }
+  .nav-logo img { height: 56px; }
+  .nav-links { display: flex; }
+  .nav-cta { display: inline-block; }
+  .hamburger { display: none; }
+}
+@media (min-width: 1200px) {
+  .nav { padding: 1.25rem 5rem; }
+  .nav.scrolled { padding: 0.6rem 5rem; }
+  .nav-logo img { height: 64px; }
+}
+
+/* ===================== HERO WITH VIDEO ===================== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 1.5rem 4rem;
+  overflow: hidden;
+}
+.hero-video {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero-video video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-video-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero-video-fallback img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: kenBurns 25s ease-in-out infinite alternate;
+}
+@keyframes kenBurns {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.08); }
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(10, 10, 10, 0.95) 0%,
+    rgba(10, 10, 10, 0.55) 40%,
+    rgba(10, 10, 10, 0.25) 70%,
+    rgba(10, 10, 10, 0.35) 100%
+  );
+  z-index: 1;
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+}
+.hero-tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.25rem;
+  opacity: 0;
+  animation: fadeUp 0.8s var(--ease) 0.3s forwards;
+}
+.hero h1 {
+  font-size: clamp(2.2rem, 7vw, 4.5rem);
+  line-height: 1.05;
+  margin-bottom: 1.25rem;
+  opacity: 0;
+  animation: fadeUp 0.8s var(--ease) 0.5s forwards;
+}
+.hero h1 em { font-style: italic; color: var(--accent); }
+.hero-sub {
+  font-size: 1rem;
+  color: var(--text-muted);
+  max-width: 480px;
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: fadeUp 0.8s var(--ease) 0.7s forwards;
+}
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.8s var(--ease) 0.9s forwards;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Scroll indicator */
+.hero-scroll {
+  position: absolute;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s var(--ease) 1.2s forwards;
+}
+.hero-scroll span {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  writing-mode: vertical-rl;
+}
+.hero-scroll-line {
+  width: 1px;
+  height: 40px;
+  background: var(--accent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.5); transform-origin: top; }
+  50% { opacity: 1; transform: scaleY(1); }
+}
+
+/* ===================== BUTTONS ===================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem 2rem;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.4s var(--ease);
+  min-height: 48px;
+}
+.btn-primary { background: var(--accent); color: var(--bg); }
+.btn-primary:hover {
+  background: var(--accent-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(201, 168, 76, 0.3);
+}
+.btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border-subtle); }
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+.btn-whatsapp { background: var(--green); color: #fff; }
+.btn-whatsapp:hover { background: #1ebe5d; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(37,211,102,0.25); }
+.btn-phone { background: var(--accent); color: var(--bg); }
+.btn-phone:hover { background: var(--accent-light); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,0.3); }
+.btn-email { background: transparent; color: var(--text); border: 1px solid var(--border); }
+.btn-email:hover { border-color: var(--accent); color: var(--accent); }
+.btn-lg { padding: 1.15rem 2.5rem; font-size: 0.82rem; }
+
+/* ===================== SECTIONS ===================== */
+section { padding: 5rem 1.5rem; }
+@media (min-width: 768px) { section { padding: 7rem 3rem; } }
+@media (min-width: 1200px) { section { padding: 8rem 5rem; } }
+
+.section-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 3.5rem;
+}
+.section-header h2 { font-size: clamp(1.8rem, 4vw, 3rem); margin-bottom: 1rem; }
+.section-header p { color: var(--text-muted); font-size: 0.95rem; }
+
+/* ===================== USP BAR ===================== */
+.usp-bar {
+  background: var(--bg-elevated);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 3rem 1.5rem;
+}
+.usp-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.usp-item { text-align: center; padding: 1rem; }
+.usp-icon { font-size: 1.5rem; margin-bottom: 0.75rem; color: var(--accent); }
+.usp-item h4 { font-size: 1rem; margin-bottom: 0.5rem; font-family: var(--font-body); font-weight: 600; letter-spacing: 0.02em; }
+.usp-item p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+@media (min-width: 768px) { .usp-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .usp-grid { grid-template-columns: repeat(4, 1fr); } }
+
+/* ===================== DIENSTEN ===================== */
+.diensten-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.dienst-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: all 0.5s var(--ease);
+  position: relative;
+}
+.dienst-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--gold-gradient);
+  transform: scaleX(0);
+  transition: transform 0.5s var(--ease);
+}
+.dienst-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(201,168,76,0.25);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 40px var(--accent-glow);
+}
+.dienst-card:hover::before { transform: scaleX(1); }
+.dienst-img-wrap { overflow: hidden; }
+.dienst-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  filter: brightness(0.85);
+  transition: all 0.6s var(--ease);
+}
+.dienst-card:hover .dienst-img { filter: brightness(1); transform: scale(1.03); }
+.dienst-body { padding: 1.75rem; }
+.dienst-badge {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 0.25rem 0.75rem;
+  margin-bottom: 1rem;
+}
+.dienst-body h3 { font-size: 1.35rem; margin-bottom: 0.75rem; }
+.dienst-body > p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1rem; line-height: 1.6; }
+.dienst-features { list-style: none; margin-bottom: 1.5rem; }
+.dienst-features li {
+  font-size: 0.82rem; color: var(--text-muted);
+  padding: 0.3rem 0 0.3rem 1.25rem;
+  position: relative;
+}
+.dienst-features li::before { content: '✦'; position: absolute; left: 0; color: var(--accent); font-size: 0.6rem; top: 0.45rem; }
+.dienst-pricing {
+  display: flex; flex-direction: column; gap: 0.25rem;
+  margin-bottom: 1.5rem; padding-top: 1rem;
+  border-top: 1px solid var(--border-subtle);
+}
+.dienst-price { display: flex; justify-content: space-between; font-size: 0.85rem; }
+.dienst-price span:first-child { color: var(--text-muted); }
+.dienst-price span:last-child { color: var(--accent); font-weight: 600; }
+.dienst-card .btn { width: 100%; font-size: 0.72rem; padding: 0.85rem; }
+@media (min-width: 768px) { .diensten-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1200px) { .diensten-grid { grid-template-columns: repeat(4, 1fr); } .dienst-img { height: 200px; } }
+
+/* ===================== BEFORE/AFTER ===================== */
+.before-after-section { background: var(--bg-elevated); }
+.ba-container { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 3rem; }
+.ba-slider {
+  position: relative; width: 100%; aspect-ratio: 16/10;
+  overflow: hidden; cursor: col-resize; border: 1px solid var(--border);
+}
+.ba-slider img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ba-slider .ba-after { clip-path: inset(0 0 0 50%); }
+.ba-slider .ba-handle {
+  position: absolute; top: 0; bottom: 0; left: 50%;
+  width: 3px; background: var(--accent);
+  transform: translateX(-50%); z-index: 5; pointer-events: none;
+}
+.ba-slider .ba-handle::before {
+  content: '◂ ▸';
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px; height: 44px;
+  background: var(--accent); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.65rem; color: var(--bg); letter-spacing: 0.1em;
+}
+.ba-labels {
+  position: absolute; bottom: 1rem; left: 1rem; right: 1rem;
+  display: flex; justify-content: space-between; z-index: 6; pointer-events: none;
+}
+.ba-label {
+  background: rgba(10,10,10,0.75); backdrop-filter: blur(8px);
+  padding: 0.35rem 0.85rem; font-size: 0.65rem; font-weight: 600;
+  letter-spacing: 0.15em; text-transform: uppercase; border: 1px solid var(--border);
+}
+
+/* ===================== REVIEWS ===================== */
+.reviews-grid {
+  display: grid; grid-template-columns: 1fr; gap: 1.5rem;
+  max-width: 1000px; margin: 0 auto;
+}
+.review-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  padding: 2rem; position: relative; transition: all 0.4s var(--ease);
+}
+.review-card:hover { border-color: rgba(201,168,76,0.2); }
+.review-stars { color: var(--accent); font-size: 0.85rem; letter-spacing: 0.15em; margin-bottom: 1rem; }
+.review-text { font-size: 0.95rem; color: var(--text-muted); font-style: italic; line-height: 1.75; margin-bottom: 1.25rem; }
+.review-author { font-size: 0.8rem; font-weight: 500; color: var(--text); }
+.review-quote {
+  position: absolute; top: 1.25rem; right: 1.75rem;
+  font-family: var(--font-heading); font-size: 3.5rem; color: var(--accent); opacity: 0.15; line-height: 1;
+}
+@media (min-width: 768px) { .reviews-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .reviews-grid { grid-template-columns: repeat(3, 1fr); } }
+
+/* ===================== ABOUT ===================== */
+.about { background: var(--bg-elevated); }
+.about-inner {
+  display: grid; grid-template-columns: 1fr; gap: 3rem;
+  max-width: 1100px; margin: 0 auto; align-items: center;
+}
+.about-img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border: 1px solid var(--border); filter: brightness(0.9); }
+.about-text h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: 1.5rem; }
+.about-text h2 em { color: var(--accent); font-style: italic; }
+.about-text p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem; line-height: 1.8; }
+@media (min-width: 768px) { .about-inner { grid-template-columns: 1fr 1fr; } }
+
+/* ===================== BOOKING SECTION — PREMIUM ===================== */
+.booking-section {
+  position: relative;
+  background: var(--bg);
+  overflow: hidden;
+}
+.booking-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(201,168,76,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 50%, rgba(201,168,76,0.04) 0%, transparent 60%);
+}
+.booking-section::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: var(--gold-gradient);
+}
+.booking-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+}
+
+/* Left side — persuasion */
+.booking-info { display: flex; flex-direction: column; justify-content: center; }
+.booking-info h2 {
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  margin-bottom: 1.25rem;
+  line-height: 1.1;
+}
+.booking-info h2 em { color: var(--accent); font-style: italic; }
+.booking-info > p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 2rem;
+  line-height: 1.7;
+}
+
+/* Trust signals */
+.trust-signals {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+.trust-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 0.3s;
+}
+.trust-item:hover { border-color: var(--border); }
+.trust-icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-glow);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  font-size: 1rem;
+}
+.trust-item h4 {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.88rem;
+  margin-bottom: 0.2rem;
+}
+.trust-item p {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+/* Quick contact strip */
+.quick-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.quick-contact .btn { flex: 1; min-width: 160px; font-size: 0.72rem; }
+
+/* Right side — form */
+.booking-form-wrap {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 2.5rem 2rem;
+  position: relative;
+}
+.booking-form-wrap::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--gold-gradient);
+}
+.booking-form-title {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+.booking-form-sub {
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  margin-bottom: 2rem;
+  line-height: 1.5;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.form-row-2 { grid-template-columns: 1fr 1fr; }
+
+.form-group { display: flex; flex-direction: column; }
+.form-group label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 300;
+  padding: 0.85rem 1rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  outline: none;
+  -webkit-appearance: none;
+  border-radius: 0;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+.form-group select {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23c9a84c' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+}
+.form-group textarea { resize: vertical; min-height: 80px; }
+
+/* Checkbox group */
+.form-checkbox-group {
+  margin-bottom: 1.25rem;
+}
+.form-checkbox-group label.group-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+.checkbox-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+}
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid transparent;
+  transition: all 0.3s;
+}
+.checkbox-item:hover { background: rgba(201,168,76,0.04); border-color: var(--border); }
+.checkbox-item input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--border);
+  background: var(--bg-input);
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+.checkbox-item input[type="checkbox"]:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.checkbox-item input[type="checkbox"]:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--bg);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+.checkbox-item span {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.form-submit {
+  width: 100%;
+  padding: 1.1rem;
+  background: var(--accent);
+  color: var(--bg);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: all 0.4s var(--ease);
+  margin-top: 0.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.form-submit:hover {
+  background: var(--accent-light);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 30px rgba(201,168,76,0.3);
+}
+.form-submit::after {
+  content: '→';
+  margin-left: 0.5rem;
+  transition: transform 0.3s var(--ease);
+}
+.form-submit:hover::after { transform: translateX(4px); display: inline-block; }
+
+.form-note {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  margin-top: 1rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .form-row-2 { grid-template-columns: 1fr 1fr; }
+  .checkbox-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1024px) {
+  .booking-inner { grid-template-columns: 1fr 1fr; }
+  .booking-form-wrap { padding: 3rem 2.5rem; }
+}
+
+/* ===================== FOOTER ===================== */
+.footer {
+  background: var(--bg-elevated);
+  border-top: 1px solid var(--border);
+  padding: 4rem 1.5rem 2rem;
+}
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+}
+.footer-brand img { height: 40px; margin-bottom: 1rem; filter: brightness(1.1); }
+.footer-brand p { color: var(--text-dim); font-size: 0.85rem; line-height: 1.6; max-width: 320px; }
+.footer-col h5 {
+  font-family: var(--font-body); font-size: 0.7rem; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.25rem;
+}
+.footer-col a, .footer-col p {
+  display: block; color: var(--text-muted); font-size: 0.85rem;
+  text-decoration: none; margin-bottom: 0.6rem; transition: color 0.3s;
+}
+.footer-col a:hover { color: var(--accent); }
+.footer-bottom {
+  max-width: 1200px; margin: 3rem auto 0;
+  padding-top: 2rem; border-top: 1px solid var(--border-subtle);
+  display: flex; flex-direction: column; gap: 0.5rem;
+  align-items: center; text-align: center;
+}
+.footer-bottom p { font-size: 0.75rem; color: var(--text-dim); }
+.footer-credit { font-size: 0.65rem !important; letter-spacing: 0.1em; }
+@media (min-width: 768px) {
+  .footer { padding: 4rem 3rem 2rem; }
+  .footer-inner { grid-template-columns: 2fr 1fr 1fr 1fr; }
+  .footer-bottom { flex-direction: row; justify-content: space-between; }
+}
+@media (min-width: 1200px) { .footer { padding: 4rem 5rem 2rem; } }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo">
+    <img src="https://lirp.cdn-website.com/f3485bf9/dms3rep/multi/opt/dewaswagen_los_znder_slogan_wit_op_zwart_png-099e15c9-2d41fc77-1920w.png" alt="Dewaswagen">
+  </a>
+  <ul class="nav-links">
+    <li><a href="#diensten">Diensten</a></li>
+    <li><a href="#resultaten">Resultaten</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#over-ons">Over Ons</a></li>
+  </ul>
+  <a href="#boek" class="nav-cta">Afspraak Maken</a>
+  <div class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#diensten" class="mobile-link">Diensten</a>
+  <a href="#resultaten" class="mobile-link">Resultaten</a>
+  <a href="#reviews" class="mobile-link">Reviews</a>
+  <a href="#over-ons" class="mobile-link">Over Ons</a>
+  <a href="#boek" class="mobile-link" style="color: var(--accent);">Afspraak Maken</a>
+</div>
+
+<!-- HERO WITH VIDEO -->
+<section class="hero">
+  <div class="hero-video">
+    <video autoplay muted loop playsinline poster="https://lirp.cdn-website.com/f3485bf9/dms3rep/multi/opt/FPeGm0xyQMWF2X7X1hrh_Drone+website+video+Dewaswagen.v2.0000000-1920w.jpg">
+      <source src="https://vid.cdn-website.com/f3485bf9/videos/FPeGm0xyQMWF2X7X1hrh_Drone+website+video+Dewaswagen-v.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-tag">Exclusieve autoverzorging op locatie — Het Gooi</p>
+    <h1>Uw wagen verdient <em>vakmanschap</em></h1>
+    <p class="hero-sub">Wij komen bij u thuis of op het werk. Detailing, polijsten en bescherming — uitgevoerd met precisie en passie, tot in elk detail.</p>
+    <div class="hero-buttons">
+      <a href="#boek" class="btn btn-primary btn-lg">Plan een afspraak</a>
+      <a href="#diensten" class="btn btn-outline">Bekijk diensten</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+<!-- USP BAR -->
+<div class="usp-bar">
+  <div class="usp-grid">
+    <div class="usp-item reveal">
+      <div class="usp-icon">✦</div>
+      <h4>Op locatie</h4>
+      <p>Wij komen bij u thuis of op het werk — u hoeft nergens heen.</p>
+    </div>
+    <div class="usp-item reveal reveal-delay-1">
+      <div class="usp-icon">✦</div>
+      <h4>Premium kwaliteit</h4>
+      <p>Elke dienst met precisie en hoogwaardige producten.</p>
+    </div>
+    <div class="usp-item reveal reveal-delay-2">
+      <div class="usp-icon">✦</div>
+      <h4>Gratis herhaalservice</h4>
+      <p>Boek direct uw volgende afspraak en wij herhalen de bescherming kosteloos.</p>
+    </div>
+    <div class="usp-item reveal reveal-delay-3">
+      <div class="usp-icon">✦</div>
+      <h4>Tijdbesparing</h4>
+      <p>U gaat verder met uw dag terwijl wij uw wagen laten stralen.</p>
+    </div>
+  </div>
+</div>
+
+<!-- DIENSTEN -->
+<section class="diensten" id="diensten">
+  <div class="section-header reveal">
+    <p class="section-label section-label-center">Onze behandelingen</p>
+    <h2>Exclusieve detailing pakketten</h2>
+    <p>Van een complete showroom-behandeling tot interieur deep clean — wij bezorgen u het nieuwe autogevoel.</p>
+  </div>
+  <div class="diensten-grid">
+    <div class="dienst-card reveal">
+      <div class="dienst-img-wrap">
+        <img class="dienst-img" src="https://lirp.cdn-website.com/f3485bf9/dms3rep/multi/opt/IMG_6188-1920w.png" alt="Elite Showroom">
+      </div>
+      <div class="dienst-body">
+        <span class="dienst-badge">Meest compleet</span>
+        <h3>Elite Showroom</h3>
+        <p>De ultieme verzorging — exterieur én interieur in showroomconditie.</p>
+        <ul class="dienst-features">
+          <li>Premium Ceramic Wax</li>
+          <li>Lak decontaminatie</li>
+          <li>2-emmer handwas</li>
+          <li>Volledig interieur resetpakket</li>
+          <li>Banden, velgen & bodembehandeling</li>
+        </ul>
+        <div class="dienst-pricing">
+          <div class="dienst-price"><span>Middelgroot</span><span>€ 495</span></div>
+          <div class="dienst-price"><span>Groot</span><span>€ 545</span></div>
+        </div>
+        <a href="#boek" class="btn btn-primary">Afspraak maken</a>
+      </div>
+    </div>
+    <div class="dienst-card reveal reveal-delay-1">
+      <div class="dienst-img-wrap">
+        <img class="dienst-img" src="https://lirp.cdn-website.com/f3485bf9/dms3rep/multi/opt/IMG_6183-6f31191c-1920w.png" alt="Premium Combinatie">
+      </div>
+      <div class="dienst-body">
+        <span class="dienst-badge">Meest gekozen</span>
+        <h3>Premium Combinatie</h3>
+        <p>Exterieur handwas gecombineerd met complete interieur dieptereiniging.</p>
+        <ul class="dienst-features">
+          <li>2-emmer handwas</li>
+          <li>Stoelen dieptereinigen</li>
+          <li>Stoomreiniging</li>
+          <li>Ramen & interieur reiniging</li>
+        </ul>
+        <div class="dienst-pricing">
+          <div class="dienst-price"><span>Middelgroot</span><span>€ 295</span></div>
+          <div class="dienst-price"><span>Groot</span><span>€ 315</span></div>
+        </div>
+        <a href="#boek" class="btn btn-primary">Afspraak maken</a>
+      </div>
+    </div>
+    <div class="dienst-card reveal reveal-delay-2">
+      <div class="dienst-img-wrap">
+        <img class="dienst-img" src="https://lirp.cdn-website.com/f3485bf9/dms3rep/multi/opt/IMG_6187-1920w.JPG" alt="Exterieur Protect">
+      </div>
+      <div class="dienst-body">
+        <span class="dienst-badge">Bescherming</span>
+        <h3>Exterieur Protect</h3>
+        <p>Langdurige lakbescherming met premium ceramic wax en decontaminatie.</p>
+        <ul class="dienst-features">
+          <li>Premium Ceramic Wax</li>
+          <li>Lak decontaminatie</li>
+          <li>2-emmer handwas</li>
+          <li>Velgen & banden dressing</li>
+        </ul>
+        <div class="dienst-pricing">
+          <div class="dienst-price"><span>Middelgroot</span><span>€ 255</span></div>
+          <div class="dienst-price"><span>Groot</span><span>€ 275</span></div>
+        </div>
+        <a href="#boek" class="btn btn-primary">Afspraak maken</a>
+      </div>
+    </div>
+    <div class="dienst-card reveal reveal-delay-3">
+      <div class="dienst-img-wrap">
+        <img class="dienst-img" src="https://lirp.cdn-website.com/f3485bf9/dms3rep/multi/opt/IMG_6186-1920w.JPG" alt="Interieur Reset">
+      </div>
+      <div class="dienst-body">
+        <span class="dienst-badge">Deep clean</span>
+        <h3>Interieur Reset</h3>
+        <p>Dé volledige deep clean voor een fris, hygiënisch interieur.</p>
+        <ul class="dienst-features">
+          <li>Stoelen dieptereinigen</li>
+          <li>Leder conditioneren</li>
+          <li>Stoomreiniging</li>
+          <li>Dashboard, console & deurpanelen</li>
+        </ul>
+        <div class="dienst-pricing">
+          <div class="dienst-price"><span>Middelgroot</span><span>€ 275</span></div>
+          <div class="dienst-price"><span>Groot</span><span>€ 295</span></div>
+        </div>
+        <a href="#boek" class="btn btn-primary">Afspraak maken</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE/AFTER -->
+<section class="before-after-section" id="resultaten">
+  <div class="section-header reveal">
+    <p class="section-label section-label-center">Het verschil</p>
+    <h2>Voor & na behandeling</h2>
+    <p>Sleep de gouden balk om het resultaat te ontdekken.</p>
+  </div>
+  <div class="ba-container">
+    <div class="ba-slider reveal" data-ba>
+      <img class="ba-before" src="https://lirp.cdn-website.com/f3485bf9/dms3rep/multi/opt/IMG_0831-1920w.png" alt="Voor">
+      <img class="ba-after" src="https://lirp.cdn-website.com/f3485bf9/dms3rep/multi/opt/IMG_0835-1920w.png" alt="Na">
+      <div class="ba-handle"></div>
+      <div class="ba-labels"><span class="ba-label">Voor</span><span class="ba-label">Na</span></div>
+    </div>
+    <div class="ba-slider reveal reveal-delay-1" data-ba>
+      <img class="ba-before" src="https://lirp.cdn-website.com/f3485bf9/dms3rep/multi/opt/IMG_0853-1920w.png" alt="Voor">
+      <img class="ba-after" src="https://lirp.cdn-website.com/f3485bf9/dms3rep/multi/opt/IMG_6188-1920w.png" alt="Na">
+      <div class="ba-handle"></div>
+      <div class="ba-labels"><span class="ba-label">Voor</span><span class="ba-label">Na</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="section-header reveal">
+    <p class="section-label section-label-center">Ervaringen</p>
+    <h2>Wat onze klanten zeggen</h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <span class="review-quote">"</span>
+      <div class="review-stars">★ ★ ★ ★ ★</div>
+      <p class="review-text">Valentijn en Julius hebben mijn auto compleet getransformeerd. De aandacht voor detail is ongekend — het voelde alsof ik in een nieuwe auto stapte.</p>
+      <p class="review-author">— Tevreden klant, Het Gooi</p>
+    </div>
+    <div class="review-card reveal reveal-delay-1">
+      <span class="review-quote">"</span>
+      <div class="review-stars">★ ★ ★ ★ ★</div>
+      <p class="review-text">Super handig dat ze aan huis komen. Professioneel, vriendelijk en het resultaat was boven verwachting. De ceramic wax geeft een ongelooflijke glans.</p>
+      <p class="review-author">— Tevreden klant, Hilversum</p>
+    </div>
+    <div class="review-card reveal reveal-delay-2">
+      <span class="review-quote">"</span>
+      <div class="review-stars">★ ★ ★ ★ ★</div>
+      <p class="review-text">Na de interieur reset behandeling rook en voelde alles weer als nieuw. Ik heb direct het abonnement genomen zodat het zo blijft!</p>
+      <p class="review-author">— Tevreden klant, Bussum</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="over-ons">
+  <div class="about-inner">
+    <img class="about-img reveal" src="https://lirp.cdn-website.com/f3485bf9/dms3rep/multi/opt/IMG_4699_jpg-1920w.JPG" alt="Valentijn en Julius">
+    <div class="about-text">
+      <p class="section-label reveal">Over ons</p>
+      <h2 class="reveal">Twee broers, <em>één passie</em></h2>
+      <p class="reveal reveal-delay-1">Dewaswagen is opgericht door twee broers — Valentijn en Julius — die van hun passie voor auto's hun werk hebben gemaakt.</p>
+      <p class="reveal reveal-delay-2">Samen zorgen we ervoor dat elke wagen met zichtbaar resultaat vertrekt: schoon, fris en verzorgd tot in elk detail. Onze klanten waarderen ons om onze precisie, betrouwbaarheid en het persoonlijke contact.</p>
+      <p class="reveal reveal-delay-3">Wij zijn actief in Het Gooi en omgeving en komen altijd bij u aan huis of op het werk.</p>
+      <div class="reveal reveal-delay-4" style="margin-top: 1.5rem;">
+        <a href="#boek" class="btn btn-primary">Maak een afspraak</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== BOOKING SECTION — PREMIUM ==================== -->
+<section class="booking-section" id="boek">
+  <div class="booking-inner">
+    <!-- Left: persuasion -->
+    <div class="booking-info reveal">
+      <p class="section-label">Afspraak maken</p>
+      <h2>Klaar voor een <em>stralende</em> wagen?</h2>
+      <p>Vul het formulier in en wij nemen binnen 24 uur contact met u op om uw afspraak in te plannen. Liever direct contact? Bel of app ons.</p>
+
+      <div class="trust-signals">
+        <div class="trust-item">
+          <div class="trust-icon">✦</div>
+          <div>
+            <h4>Gratis herhaalservice</h4>
+            <p>Boek direct uw volgende afspraak en wij herhalen de bescherming kosteloos.</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">✦</div>
+          <div>
+            <h4>Geen verrassingen</h4>
+            <p>Vaste prijzen, geen verborgen kosten. Wat u ziet is wat u betaalt.</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">✦</div>
+          <div>
+            <h4>Flexibel op locatie</h4>
+            <p>Thuis of op het werk — wij komen naar u toe in Het Gooi en omgeving.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="quick-contact">
+        <a href="tel:+31623059607" class="btn btn-phone">✆ Bel direct</a>
+        <a href="https://wa.me/31623059607" class="btn btn-whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="mailto:dewaswagen@gmail.com" class="btn btn-email">✉ E-mail</a>
+      </div>
+    </div>
+
+    <!-- Right: form -->
+    <div class="booking-form-wrap reveal reveal-delay-2">
+      <h3 class="booking-form-title">Boek uw behandeling</h3>
+      <p class="booking-form-sub">Vul onderstaand formulier in — wij reageren doorgaans dezelfde dag.</p>
+
+      <form id="bookingForm" onsubmit="return false;">
+        <div class="form-row form-row-2">
+          <div class="form-group">
+            <label for="naam">Naam *</label>
+            <input type="text" id="naam" name="naam" required placeholder="Uw volledige naam">
+          </div>
+          <div class="form-group">
+            <label for="telefoon">Telefoonnummer *</label>
+            <input type="tel" id="telefoon" name="telefoon" required placeholder="+31 6 ···">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">E-mailadres</label>
+            <input type="email" id="email" name="email" placeholder="uw@email.nl">
+          </div>
+        </div>
+
+        <div class="form-row form-row-2">
+          <div class="form-group">
+            <label for="adres">Adres (straat + huisnummer)</label>
+            <input type="text" id="adres" name="adres" placeholder="Straatnaam 1, Hilversum">
+          </div>
+          <div class="form-group">
+            <label for="auto">Merk, model & bouwjaar</label>
+            <input type="text" id="auto" name="auto" placeholder="bijv. BMW X5 2022">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="grootte">Voertuiggrootte</label>
+            <select id="grootte" name="grootte">
+              <option value="">— Selecteer —</option>
+              <option value="middelgroot">Middelgroot (Mini Cooper / Audi A6)</option>
+              <option value="groot">Groot (Volvo XC90 / Mini Countryman)</option>
+              <option value="overig">Overig (op aanvraag)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-checkbox-group">
+          <label class="group-label">Gewenste behandeling</label>
+          <div class="checkbox-grid">
+            <label class="checkbox-item">
+              <input type="checkbox" name="behandeling" value="elite-showroom">
+              <span>Elite Showroom — vanaf €495</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" name="behandeling" value="premium-combinatie">
+              <span>Premium Combinatie — vanaf €295</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" name="behandeling" value="exterieur-protect">
+              <span>Exterieur Protect — vanaf €255</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" name="behandeling" value="interieur-reset">
+              <span>Interieur Reset — vanaf €275</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" name="behandeling" value="polijsten">
+              <span>Polijsten — op aanvraag</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" name="behandeling" value="abonnement">
+              <span>Altijd Schoon abonnement</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="opmerkingen">Vragen of opmerkingen</label>
+            <textarea id="opmerkingen" name="opmerkingen" placeholder="Laat ons weten als u specifieke wensen heeft..."></textarea>
+          </div>
+        </div>
+
+        <button type="submit" class="form-submit">Verstuur aanvraag</button>
+        <p class="form-note">Wij nemen binnen 24 uur contact met u op. Uw gegevens worden vertrouwelijk behandeld.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="https://lirp.cdn-website.com/f3485bf9/dms3rep/multi/opt/dewaswagen_los_znder_slogan_wit_op_zwart_png-099e15c9-2d41fc77-1920w.png" alt="Dewaswagen">
+      <p>Exclusieve autoverzorging & detailing op locatie in Het Gooi en omgeving.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Pagina's</h5>
+      <a href="#diensten">Diensten</a>
+      <a href="#resultaten">Resultaten</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#over-ons">Over Ons</a>
+      <a href="#boek">Afspraak</a>
+    </div>
+    <div class="footer-col">
+      <h5>Diensten</h5>
+      <a href="#diensten">Elite Showroom</a>
+      <a href="#diensten">Premium Combinatie</a>
+      <a href="#diensten">Exterieur Protect</a>
+      <a href="#diensten">Interieur Reset</a>
+      <a href="#diensten">Polijsten</a>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <p><a href="tel:+31623059607">+31 6 23 05 96 07</a></p>
+      <p><a href="mailto:dewaswagen@gmail.com">dewaswagen@gmail.com</a></p>
+      <p>Het Gooi en omgeving</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Dewaswagen — Alle rechten voorbehouden</p>
+    <p class="footer-credit">Website redesign concept door SHYNR</p>
+  </div>
+</footer>
+
+<script>
+// NAV
+const nav = document.getElementById('nav');
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('active');
+  mobileMenu.classList.toggle('open');
+  document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+});
+document.querySelectorAll('.mobile-link').forEach(link => {
+  link.addEventListener('click', () => {
+    hamburger.classList.remove('active');
+    mobileMenu.classList.remove('open');
+    document.body.style.overflow = '';
+  });
+});
+
+// REVEAL
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// BEFORE/AFTER
+document.querySelectorAll('[data-ba]').forEach(slider => {
+  const afterImg = slider.querySelector('.ba-after');
+  const handle = slider.querySelector('.ba-handle');
+  let isDragging = false;
+  function updatePosition(x) {
+    const rect = slider.getBoundingClientRect();
+    let pos = ((x - rect.left) / rect.width) * 100;
+    pos = Math.max(2, Math.min(98, pos));
+    afterImg.style.clipPath = `inset(0 0 0 ${pos}%)`;
+    handle.style.left = pos + '%';
+  }
+  slider.addEventListener('mousedown', e => { isDragging = true; updatePosition(e.clientX); });
+  window.addEventListener('mousemove', e => { if (isDragging) { e.preventDefault(); updatePosition(e.clientX); } });
+  window.addEventListener('mouseup', () => { isDragging = false; });
+  slider.addEventListener('touchstart', e => { isDragging = true; updatePosition(e.touches[0].clientX); }, { passive: true });
+  slider.addEventListener('touchmove', e => { if (isDragging) updatePosition(e.touches[0].clientX); }, { passive: true });
+  slider.addEventListener('touchend', () => { isDragging = false; });
+});
+
+// SMOOTH SCROLL
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      const top = target.getBoundingClientRect().top + window.pageYOffset - 80;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  });
+});
+
+// FORM SUBMIT FEEDBACK
+document.getElementById('bookingForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const btn = this.querySelector('.form-submit');
+  btn.textContent = '✓ Aanvraag verstuurd!';
+  btn.style.background = '#25D366';
+  btn.style.pointerEvents = 'none';
+  setTimeout(() => {
+    btn.textContent = 'Verstuur aanvraag →';
+    btn.style.background = '';
+    btn.style.pointerEvents = '';
+  }, 3000);
+});
+</script>
+
+</body>
+</html>
